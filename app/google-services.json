@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "117936999318",
+    "project_id": "plant-inspecto",
+    "storage_bucket": "plant-inspecto.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:117936999318:android:e20257fca4be8ce6dcabb7",
+        "android_client_info": {
+          "package_name": "com.example.plantinspection"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAgAv1afbNSJBeAW717yatH8ICX2YJZTSo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
