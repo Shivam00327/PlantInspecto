@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    
+    <!-- Background circle -->
+    <path
+        android:fillColor="#FF4CAF50"
+        android:pathData="M60,10 A50,50 0,1,1 60,110 A50,50 0,1,1 60,10 Z" />
+    
+    <!-- Plant stem -->
+    <path
+        android:fillColor="#FF2E7D32"
+        android:pathData="M58,95 L62,95 L62,45 L58,45 Z" />
+    
+    <!-- Main leaf (right) -->
+    <path
+        android:fillColor="#FF8BC34A"
+        android:pathData="M62,50 Q75,40 85,50 Q85,65 75,70 Q62,65 62,50 Z" />
+    
+    <!-- Main leaf (left) -->
+    <path
+        android:fillColor="#FF8BC34A"
+        android:pathData="M58,50 Q45,40 35,50 Q35,65 45,70 Q58,65 58,50 Z" />
+    
+    <!-- Small leaf (right top) -->
+    <path
+        android:fillColor="#FF66BB6A"
+        android:pathData="M62,40 Q70,32 78,40 Q78,48 70,52 Q62,48 62,40 Z" />
+    
+    <!-- Small leaf (left top) -->
+    <path
+        android:fillColor="#FF66BB6A"
+        android:pathData="M58,40 Q50,32 42,40 Q42,48 50,52 Q58,48 58,40 Z" />
+    
+    <!-- Flower center -->
+    <circle
+        android:fillColor="#FFFFEB3B"
+        android:cx="60"
+        android:cy="30"
+        android:radius="6" />
+    
+    <!-- Flower petals -->
+    <path
+        android:fillColor="#FFFF9800"
+        android:pathData="M60,24 Q65,20 70,24 Q65,28 60,24 Z" />
+    <path
+        android:fillColor="#FFFF9800"
+        android:pathData="M60,36 Q65,40 70,36 Q65,32 60,36 Z" />
+    <path
+        android:fillColor="#FFFF9800"
+        android:pathData="M54,30 Q50,25 54,20 Q58,25 54,30 Z" />
+    <path
+        android:fillColor="#FFFF9800"
+        android:pathData="M66,30 Q70,25 74,30 Q70,35 66,30 Z" />
+    
+</vector>
