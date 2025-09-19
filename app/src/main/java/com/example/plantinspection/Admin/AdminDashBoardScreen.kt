@@ -60,38 +60,109 @@ fun AdminDashboardScreen(
 
 
 
+    LaunchedEffect(authState.value) {
+        when(authState.value){
+            is AuthState.Unauthenticated -> navController.navigate("login")
+            else -> Unit
+        }
+    }
+
     Scaffold(
+        modifier = modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(snackbarHostState) },
+        topBar = {
+            TopAppBar(
+                title = { 
+                    Text(
+                        text = "Admin Dashboard",
+                        style = MaterialTheme.typography.headlineSmall
+                    )
+                },
+                actions = {
+                    TextButton(
+                        onClick = { authViewModel.signout() }
+                    ) {
+                        Text(
+                            text = "Sign Out",
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+            )
+        },
         floatingActionButton = {
-            FloatingActionButton(onClick = {
-                editPlant = null // null means we're adding, not editing
-                showDialog = true
-            }) {
-                Icon(Icons.Default.Add, contentDescription = "Add Plant")
+            FloatingActionButton(
+                onClick = {
+                    editPlant = null // null means we're adding, not editing
+                    showDialog = true
+                },
+                containerColor = MaterialTheme.colorScheme.primary
+            ) {
+                Icon(
+                    Icons.Default.Add, 
+                    contentDescription = "Add Plant",
+                    tint = MaterialTheme.colorScheme.onPrimary
+                )
             }
         }
-
     ) { innerPadding ->
-
-        LazyColumn(contentPadding = innerPadding) {
-            items(plantList, key = { it.plantId }) { plant ->
-                PlantCard(
-                    plant = plant,
-                    onClick = {
-                        // Navigate to plant checkpoints screen
-                        navController.navigate("plant_checkpoints/${plant.plantId}")
-                    },
-                    onEdit = {
-                        editPlant = plant
-                        showDialog = true
-                    },
-                    onDelete = {
-                        coroutineScope.launch {
-                            adminViewModel.deletePlant(plant.plantId)
-                            snackbarHostState.showSnackbar("Deleted ${plant.name}")
+        LazyColumn(
+            contentPadding = innerPadding,
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            if (plantList.isEmpty()) {
+                item {
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant
+                        )
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(32.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = "🌱",
+                                style = MaterialTheme.typography.displayMedium
+                            )
+                            Spacer(modifier = Modifier.height(16.dp))
+                            Text(
+                                text = "No plants added yet",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(
+                                text = "Tap the + button to add your first plant",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                            )
                         }
                     }
-                )
+                }
+            } else {
+                items(plantList, key = { it.plantId }) { plant ->
+                    PlantCard(
+                        plant = plant,
+                        onClick = {
+                            // Navigate to plant checkpoints screen
+                            navController.navigate("plant_checkpoints/${plant.plantId}")
+                        },
+                        onEdit = {
+                            editPlant = plant
+                            showDialog = true
+                        },
+                        onDelete = {
+                            coroutineScope.launch {
+                                adminViewModel.deletePlant(plant.plantId)
+                                snackbarHostState.showSnackbar("Deleted ${plant.name}")
+                            }
+                        }
+                    )
+                }
             }
         }
 
@@ -109,24 +180,6 @@ fun AdminDashboardScreen(
                 },
                 userList = userList
             )
-        }
-    }
-    Column(
-        modifier = modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-
-        TextButton(onClick = {
-            authViewModel.signout()
-        }) {
-            Text(text = "Sign out")
-        }
-    }
-    LaunchedEffect(authState.value) {
-        when(authState.value){
-            is AuthState.Unauthenticated -> navController.navigate("login")
-            else -> Unit
         }
     }
 }

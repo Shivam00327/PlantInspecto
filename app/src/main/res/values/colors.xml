@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Plant-themed colors -->
+    <color name="plant_green">#FF4CAF50</color>
+    <color name="plant_green_light">#FF81C784</color>
+    <color name="plant_green_dark">#FF2E7D32</color>
+    <color name="leaf_green">#FF8BC34A</color>
+    <color name="earth_brown">#FF8D6E63</color>
+    <color name="sky_blue">#FF2196F3</color>
+    <color name="sun_yellow">#FFFFEB3B</color>
+    <color name="background_light">#FFF8FFF8</color>
+    
+    <!-- Splash screen color -->
+    <color name="splash_background">#FFF8FFF8</color>
+    
+    <!-- Legacy colors -->
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
